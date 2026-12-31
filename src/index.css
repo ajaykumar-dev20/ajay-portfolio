@@ -1,9 +1,93 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+
+  color: #f8fafc;
+  background: #080d1a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --bg-primary: #080d1a;
+  --bg-secondary: #10182b;
+  --bg-card: #151f35;
+
+  --accent: #38bdf8;
+  --accent-secondary: #818cf8;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a5b4c8;
+
+  --border-color: rgba(148, 163, 184, 0.16);
+
+  --gradient: linear-gradient(
+    135deg,
+    #38bdf8,
+    #818cf8
+  );
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #38bdf8;
+  color: #080d1a;
+}
+
+/* Accessible keyboard navigation */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Smooth animation preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

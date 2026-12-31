@@ -1,97 +1,149 @@
 
+const projects = [
+  {
+    number: "01",
+    title: "Facebook Login Page Clone",
+    category: "Frontend Development",
+    description:
+      "A Facebook-inspired login page created to practice webpage structure, styling and user interface development.",
+    technologies: ["HTML5", "CSS3"],
+    icon: "f",
+    theme: "facebook",
+    liveLink: "https://stately-naiad-f2c25f.netlify.app/",
+  },
+  {
+    number: "02",
+    title: "Blinkit UI Clone",
+    category: "Frontend Development",
+    description:
+      "A grocery delivery website interface inspired by Blinkit, featuring a clean layout and product-focused design.",
+    technologies: ["HTML5", "CSS3"],
+    icon: "⚡",
+    theme: "blinkit",
+    liveLink: "https://funny-valkyrie-37c5d6.netlify.app/",
+  },
+  {
+    number: "03",
+    title: "YouTube UI Clone",
+    category: "Frontend Development",
+    description:
+      "A YouTube-inspired interface created to practice website layout, navigation and video content presentation.",
+    technologies: ["HTML5", "CSS3"],
+    icon: "▶",
+    theme: "youtube",
+    liveLink: "https://tangerine-kelpie-93975b.netlify.app/",
+  },
+];
+
 function Projects() {
-  const projectList = [
-    {
-      number: "01",
-      name: "Facebook Login Page Clone",
-      category: "Frontend Project",
-      description:
-        "A Facebook-inspired login page created using HTML and CSS. Focused on layout, styling and form design.",
-      technologies: ["HTML", "CSS"],
-      icon: "📘",
-      liveLink: "https://stately-naiad-f2c25f.netlify.app/"
-    },
-    {
-      number: "02",
-      name: "Blinkit UI Clone",
-      category: "Frontend Project",
-      description:
-        "A Blinkit-inspired shopping interface built to practice web layouts, product sections and CSS styling.",
-      technologies: ["HTML", "CSS"],
-      icon: "🛒",
-      liveLink: "https://funny-valkyrie-37c5d6.netlify.app/"
-    },
-    {
-      number: "03",
-      name: "YouTube UI Clone",
-      category: "Frontend Project",
-      description:
-        "A YouTube-inspired interface created to practice page structure, navigation layout and video content cards.",
-      technologies: ["HTML", "CSS"],
-      icon: "▶️",
-      liveLink:  "https://tangerine-kelpie-93975b.netlify.app/"
-    }
-  ];
-
   return (
-    <section className="projects" id="projects">
-      <div className="projects-heading">
-        <p>MY RECENT WORK</p>
-        <h2>My <span>Projects</span></h2>
-        <p className="projects-subtitle">
-          Some of the projects I have created while learning web development.
-        </p>
-      </div>
+    <section className="projects-section" id="projects">
+      <div className="projects-container">
 
-      <div className="projects-grid">
-        {projectList.map((project) => (
-          <div className="project-card" key={project.number}>
-            <div className="project-preview">
-              <span className="project-number">
-                {project.number}
-              </span>
+        {/* Section Heading */}
+        <div className="projects-heading">
+          <span className="section-label">
+            MY RECENT WORK
+          </span>
 
-              <span className="project-icon">
-                {project.icon}
-              </span>
+          <h2>
+            Featured <span>Projects</span>
+          </h2>
 
-              <h3>{project.name}</h3>
-              <span className="project-category">
-                {project.category}
-              </span>
-            </div>
+          <p>
+            Here are some projects I have built while learning
+            and improving my frontend development skills.
+          </p>
+        </div>
 
-            <div className="project-info">
-              <h3>{project.name}</h3>
+        {/* Projects Cards */}
+        <div className="projects-grid">
 
-              <p>{project.description}</p>
+          {projects.map((project) => (
+            <article
+              className="project-card"
+              key={project.number}
+            >
 
-              <div className="project-tags">
-                {project.technologies.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
+              {/* Project Preview */}
+              <div className={`project-preview ${project.theme}`}>
 
-              <div className="project-footer">
-                <span>Frontend Development</span>
-                <span className="project-status">
-                  Completed
+                <div className="browser-bar">
+                  <div className="browser-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <div className="browser-address">
+                    my-project.com
+                  </div>
+                </div>
+
+                <div className="preview-content">
+                  <div className="preview-icon">
+                    {project.icon}
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  <span>{project.category}</span>
+                </div>
+
+                <span className="project-index">
+                  PROJECT {project.number}
                 </span>
+
               </div>
 
-              {project.liveLink && (
-                <a
-                  href={project.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="live-demo-btn"
-                >
-                  Live Demo ↗
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+              {/* Project Information */}
+              <div className="project-details">
+
+                <div className="project-title-row">
+                  <h3>{project.title}</h3>
+
+                  <span className="project-number">
+                    {project.number}
+                  </span>
+                </div>
+
+                <p className="project-description">
+                  {project.description}
+                </p>
+
+                {/* Technologies */}
+                <div className="project-tech">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+
+                {/* Live Demo */}
+                <div className="project-actions">
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-live-btn"
+                  >
+                    View Live Project
+                    <span>↗</span>
+                  </a>
+                </div>
+
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+
+        <div className="projects-bottom">
+          <p>
+            ✦ More projects and ideas coming soon.
+          </p>
+        </div>
+
       </div>
     </section>
   );

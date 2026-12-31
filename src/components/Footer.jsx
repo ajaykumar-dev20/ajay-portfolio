@@ -1,14 +1,16 @@
 
 function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="footer">
+      <div className="footer-container">
+        <a href="#home" className="footer-logo">
+          Ajay<span>.dev</span>
+        </a>
 
-      <div className="footer-content">
-
-        <h2>Ajay<span>.</span></h2>
-
-        <p>
-          Frontend Developer | 
+        <p className="footer-description">
+          Building modern web experiences with creativity and code.
         </p>
 
         <div className="footer-links">
@@ -19,15 +21,13 @@ function Footer() {
           <a href="#contact">Contact</a>
         </div>
 
+        <div className="footer-bottom">
+          <p>© {currentYear} Ajay Kumar. All rights reserved.</p>
+          <a href="#home" className="back-to-top">
+            Back to top ↑
+          </a>
+        </div>
       </div>
-
-      <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Ajay Kumar.
-          All Rights Reserved.
-        </p>
-      </div>
-
     </footer>
   );
 }

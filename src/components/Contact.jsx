@@ -1,134 +1,141 @@
 
 function Contact() {
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.target);
-
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
-
-    const mailtoLink =
-      `mailto:ajaysingh02022005@gmail.com` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      )}`;
-
-    window.location.href = mailtoLink;
-  };
-
   return (
-    <section className="contact" id="contact">
-
-      <div className="contact-heading">
-        <p className="contact-subtitle">GET IN TOUCH</p>
-
-        <h2>
-          Contact <span>Me</span>
-        </h2>
-
-        <p className="contact-description">
-          Have a project in mind or looking for a developer?
-          Feel free to contact me for internships,
-          opportunities or collaboration.
-        </p>
-      </div>
-
+    <section className="contact-section" id="contact">
       <div className="contact-container">
 
-        {/* Left Side - Contact Information */}
-        <div className="contact-info">
+        <div className="contact-heading">
+          <span className="section-label">
+            GET IN TOUCH
+          </span>
 
-          <h3>Let's Connect!</h3>
+          <h2>
+            Let's Work <span>Together</span>
+          </h2>
 
-          <p className="contact-info-text">
-            I am currently looking for opportunities
-            to learn, grow and start my professional journey.
+          <p>
+            Have an opportunity or want to discuss a project?
+            Feel free to get in touch. I'd be happy to connect.
           </p>
+        </div>
 
-          <div className="contact-item">
-            <div className="contact-icon">📧</div>
+        <div className="contact-content">
 
-            <div>
-              <h4>Email</h4>
-              <a href="mailto:ajaysingh02022005@gmail.com">
-                ajaysingh02022005@gmail.com
-              </a>
-            </div>
-          </div>
+          {/* Contact Information */}
+          <div className="contact-info">
+            <h3>Let's Connect</h3>
 
-          <div className="contact-item">
-            <div className="contact-icon">📍</div>
-
-            <div>
-              <h4>Location</h4>
-              <p>Faridabad, Haryana, India</p>
-            </div>
-          </div>
-
-          <div className="contact-message">
-            <h4>Let's Build Something Together!</h4>
-            <p>
-              Open to learning, internships and
-              exciting opportunities.
+            <p className="contact-description">
+              I'm interested in frontend and full stack
+              development opportunities. You can reach me
+              through the details below.
             </p>
+
+            <div className="contact-info-list">
+
+              <div className="contact-info-item">
+                <div className="contact-icon">✉️</div>
+
+                <div>
+                  <span>Email Address</span>
+                  <a href="mailto:ajaykumardev729@gmail.com">
+                    ajaykumardev729@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="contact-info-item">
+                <div className="contact-icon">📍</div>
+
+                <div>
+                  <span>Location</span>
+                  <p>Faridabad, Haryana, India</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div className="contact-availability">
+              <span className="availability-dot"></span>
+              Open to Opportunities
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="contact-form-wrapper">
+            <h3>Send Me a Message</h3>
+
+            <form
+              className="contact-form"
+              action="https://formsubmit.co/ajaykumardev729@gmail.com"
+              method="POST"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Portfolio Contact Message"
+              />
+
+              <input
+                type="hidden"
+                name="_captcha"
+                value="true"
+              />
+
+              <div className="form-group">
+                <label htmlFor="contact-name">
+                  Your Name
+                </label>
+
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="contact-email">
+                  Your Email
+                </label>
+
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="contact-message">
+                  Your Message
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                className="contact-submit-btn"
+              >
+                Send Message <span>↗</span>
+              </button>
+
+            </form>
           </div>
 
         </div>
-
-        {/* Right Side - Contact Form */}
-        <div className="contact-form">
-
-          <h3>Send Me a Message</h3>
-
-          <form onSubmit={handleSubmit}>
-
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              required
-            />
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              required
-            />
-
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject"
-              required
-            />
-
-            <textarea
-              name="message"
-              placeholder="Write Your Message..."
-              rows="5"
-              required
-            />
-
-            <button type="submit">
-              Send Message ↗
-            </button>
-
-          </form>
-
-          <p className="form-note">
-            Your email application will open with your
-            message details filled in.
-          </p>
-
-        </div>
-
       </div>
-
     </section>
   );
 }
